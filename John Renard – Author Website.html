@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Renard – Author, Poet, Screenwriter</title>
+<meta name="description" content="John Renard is a bilingual writer, poet and screenwriter exploring trauma, identity, love and the contradictions of human nature.">
+<meta property="og:title" content="John Renard – Author, Poet, Screenwriter">
+<meta property="og:description" content="Novels, short stories and screenplays exploring trauma, identity, love and ambition.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f0b896">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Quicksand:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"John Renard","jobTitle":"Author, Poet, Screenwriter",
+ "email":"mailto:johnrenardd@gmail.com",
+ "sameAs":["https://www.youtube.com/@itsjohnrenrd","https://www.tiktok.com/@byjohnrenard","https://www.instagram.com/itsjohnrenrd"]}
+</script>
+<style>
+:root{
+  --peach:#f0b896; --peach-ink:#2b2420; --paper:#f8f6f1; --ink:#1f1b18; --muted:#5a4f48;
+  --accent:#c93c37; --rule:#1f1b18; --white:#ffffff; --on-accent:#ffffff;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Quicksand","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --peach:#5a3f30; --peach-ink:#f6e7dc; --paper:#1d1a18; --ink:#f3ede7; --muted:#c9bdb3;
+    --accent:#ff7b72; --rule:#f3ede7; --white:#141210; --on-accent:#1d1a18; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --peach:#5a3f30; --peach-ink:#f6e7dc; --paper:#1d1a18; --ink:#f3ede7; --muted:#c9bdb3;
+  --accent:#ff7b72; --rule:#f3ede7; --white:#141210; --on-accent:#1d1a18; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;
+  padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;z-index:20}
+.skip:focus{left:8px}
+
+/* Sticky nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--peach);color:var(--peach-ink);
+  padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.nav b{font-family:var(--serif);font-size:1.1rem;font-weight:600;text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 0;border-bottom:2px solid transparent}
+.nav ul a:hover{border-color:var(--accent)}
+
+/* Hero */
+.hero{background:var(--peach);color:var(--peach-ink);padding:48px 0 72px}
+.role{margin:0 0 14px;color:var(--accent);font-weight:700;font-size:.95rem}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+h1{font-weight:700;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.15;margin:0 0 20px;letter-spacing:-.01em}
+.hero p.lead{margin:0 0 28px;max-width:54ch;font-size:1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.95rem;
+  text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{transform:translateY(-2px)}
+.portrait{aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#2c1f1a;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Section titles with rule */
+.title{display:flex;align-items:center;gap:20px;margin:0 0 40px}
+.title::before,.title::after{content:"";height:1px;background:var(--rule);flex:1}
+.title.left::before{flex:0 0 28px}
+.title.right::after{flex:1}
+.title h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2rem)}
+
+/* Works */
+.works{padding:72px 0 88px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 32px}
+.work{flex:0 1 200px;text-align:center}
+.work-link{display:block;color:inherit;text-decoration:none;border-radius:6px}
+.year{display:block;color:var(--accent);font-size:.8rem;font-weight:700;margin-bottom:8px}
+.cover{aspect-ratio:2/3;width:100%;margin:0 auto 14px;border-radius:4px;overflow:hidden;background:#2c1f1a;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s}
+.work:hover .cover,.work-link:focus-visible .cover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.3)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.work h3{margin:0;font-size:.95rem;font-weight:700;line-height:1.35}
+.work small{display:block;font-size:.85rem;color:var(--muted)}
+
+/* About */
+.about{background:var(--peach);color:var(--peach-ink);padding:72px 0 88px}
+.about p{max-width:68ch;margin:0 0 18px}
+
+/* Contact */
+.contact{background:var(--white);padding:72px 0 96px}
+.mail{display:inline-block;font-family:var(--serif);font-size:clamp(1.2rem,3.4vw,1.7rem);text-decoration:none;
+  border-bottom:2px solid var(--accent);padding-bottom:2px;margin:0 0 28px;word-break:break-all}
+.socials{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.socials a{display:inline-block;padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;
+  text-decoration:none;font-weight:700;font-size:.9rem;transition:background .2s,color .2s,border-color .2s}
+.socials a:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted);background:var(--white);border-top:1px solid rgba(128,128,128,.25)}
+
+@media (max-width:680px){
+  .hero{padding:32px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .portrait{max-width:280px;order:-1}
+  .title.left::before{flex-basis:12px}
+  .nav ul{gap:16px}
+  .grid{gap:36px 20px}
+  .work{flex-basis:calc(50% - 10px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#works">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <b>John Renard</b>
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="role">Author, Poet, Screenwriter</p>
+      <h1>Exploring trauma, identity, love, and ambition of human nature.</h1>
+      <p class="lead">John Renard writes about the psychology of the human condition, exploring trauma, identity, ambition, alienation, love, and the contradictions of human nature. His work invites readers to confront the complexities of human experience through stories of suffering, desire, existential struggle, and the search for meaning.</p>
+      <div class="cta">
+        <a class="btn solid" href="#works">See my work</a>
+        <a class="btn line" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="width_640.webp" alt="Portrait of John Renard" width="640" height="640" fetchpriority="high"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="title left"><h2>Featured Works</h2></div>
+      <div class="grid">
+        <article class="work">
+          <a class="work-link" href="velvet-cigarettes.html">
+            <span class="year">2025</span>
+            <div class="cover"><img src="velvet-cigarettes.png" alt="Velvet Cigarettes cover" loading="lazy" decoding="async"></div>
+            <h3>Velvet Cigarettes</h3><small>(screenplay)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="tehran-cabaret.html">
+            <span class="year">2026</span>
+            <div class="cover"><img src="tehran_cabaret.png" alt="Tehran Cabaret cover" loading="lazy" decoding="async"></div>
+            <h3>Tehran Cabaret</h3><small>(novella)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="enemies-with-benefits.html">
+            <span class="year">2026</span>
+            <div class="cover"><img src="enemies_with_benefits.png" alt="Enemies with Benefits cover" loading="lazy" decoding="async"></div>
+            <h3>Enemies with Benefits</h3><small>(screenplay)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="decision.html">
+            <span class="year">2026</span>
+            <div class="cover"><img src="decision.png" alt="Decision cover" loading="lazy" decoding="async"></div>
+            <h3>Decision</h3><small>(short screenplay)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="stardom-syndrom.html">
+            <span class="year">2026</span>
+            <div class="cover"><img src="Stardom Syndrom.png" alt="Stardom Syndrom cover" loading="lazy" decoding="async"></div>
+            <h3>Stardom Syndrom</h3><small>(short screenplay)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="the-man-who-invented-love.html">
+            <span class="year">2024</span>
+            <div class="cover"><img src="the_man_who_invented_love.png" alt="The Man Who Invented Love cover" loading="lazy" decoding="async"></div>
+            <h3>The Man Who Invented Love</h3><small>(short story)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="the-tale-of-the-storyteller.html">
+            <span class="year">2024</span>
+            <div class="cover"><img src="the-tale-of-the-story-teller.png" alt="The Tale of the Storyteller cover" loading="lazy" decoding="async"></div>
+            <h3>The Tale of the Storyteller</h3><small>(short story)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link" href="agitator.html">
+            <span class="year">2021</span>
+            <div class="cover"><img src="agitator.png" alt="Agitator cover" loading="lazy" decoding="async"></div>
+            <h3>Agitator (Persian)</h3><small>(novel)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link">
+            <span class="year">in progress</span>
+            <div class="cover"><img src="velvet-cigarettes-novel.png" alt="Velvet Cigarettes cover" loading="lazy" decoding="async"></div>
+            <h3>Velvet Cigarettes</h3><small>(novel)</small>
+          </a>
+        </article>
+        <article class="work">
+          <a class="work-link">
+            <span class="year">in progress</span>
+            <div class="cover"><img salt="The Tale of Junazahite cover" loading="lazy" decoding="async"></div>
+            <h3>The Tale of Junazahite</h3><small>(novel)</small>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="title left"><h2>About</h2></div>
+      <p>John Renard published his first book, Agitator, in 2021 in Iran, but faced censorship and had his book banned. This led him to write in English to express his vision freely.</p>
+      <p>He is a bilingual writer, poet, and screenwriter, born in Iran 2005. His work has been published on YouTube, Twitter (X), Instagram, and TikTok.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="title right"><h2>Contact Me</h2></div>
+      <a class="mail" href="mailto:johnrenardd@gmail.com">johnrenardd@gmail.com</a>
+      <ul class="socials">
+        <li><a href="https://www.youtube.com/@itsjohnrenrd" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@byjohnrenard" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.stage32.com/platform/profile/johnrenard" target="_blank" rel="noopener">Stage 32</a></li>
+        <li><a href="https://filmfreeway.com/ByJohnMiller" target="_blank" rel="noopener">FilmFreeway</a></li>
+        <li><a href="https://www.instagram.com/itsjohnrenrd" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.x.com/johnreanrdd" target="_blank" rel="noopener">Twitter (X)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="y">2026</span> John Renard</footer>
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
+</html>

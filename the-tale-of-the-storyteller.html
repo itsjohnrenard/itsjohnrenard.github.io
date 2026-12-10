@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tale of the Storyteller — John Renard</title>
+<meta name="description" content="A short story by John Renard.">
+<style>
+  :root {
+    --bg: #f3ecdc;
+    --paper: #fffdf6;
+    --ink: #2b2723;
+    --muted: #7a6f63;
+    --accent: #8c2f39;
+    --line: #e2d8c3;
+    --bar: rgba(255,253,246,.92);
+  }
+  :root[data-theme="dark"] {
+    --bg: #101412;
+    --paper: #181d1a;
+    --ink: #e4e4dc;
+    --muted: #94a09a;
+    --accent: #d9737b;
+    --line: #2a332e;
+    --bar: rgba(24,29,26,.92);
+  }
+  :root[data-theme="sepia"] {
+    --bg: #d9c7a3;
+    --paper: #efe0bf;
+    --ink: #3b2e1c;
+    --muted: #7b6847;
+    --accent: #7a2e22;
+    --line: #cdb98f;
+    --bar: rgba(239,224,191,.92);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    transition: background .3s, color .3s;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    background: radial-gradient(ellipse at 50% 45%, #2a1519 0%, #131a17 58%, #080b0a 100%);
+    color: #eee8dc;
+    text-align: center;
+    overflow: hidden;
+  }
+  .cover-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; }
+  .cover svg { width: min(78%, 320px); height: auto; display: block; }
+  .cover h1 {
+    margin: 8px 0 6px;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .cover .by { margin: 0; font-style: italic; color: #c3bcae; font-size: 1.05rem; }
+  .cover .begin {
+    margin-top: 34px;
+    padding: 12px 28px;
+    border: 1px solid #c3bcae;
+    border-radius: 999px;
+    color: #eee8dc;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background .2s, color .2s;
+  }
+  .cover .begin:hover, .cover .begin:focus-visible { background: #eee8dc; color: #131a17; }
+  .glow { animation: glow 5s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .35; } to { opacity: .8; } }
+
+  /* ---------- Toolbar ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 20; }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--bar);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    font: .85rem system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--muted);
+  }
+  .controls label { display: flex; align-items: center; gap: 8px; }
+  .controls select, .controls input { accent-color: var(--accent); }
+  .controls select {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font: inherit;
+  }
+
+  /* ---------- Story ---------- */
+  .paper {
+    max-width: 44rem;
+    margin: 28px auto 60px;
+    padding: clamp(24px, 6vw, 56px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 1.75;
+    transition: background .3s, border-color .3s;
+  }
+  .paper h2 { margin: 0 0 4px; font-size: 1.7em; font-weight: 400; text-align: center; }
+  .paper .byline { margin: 0 0 1.8em; text-align: center; color: var(--muted); font-style: italic; }
+  .paper blockquote {
+    margin: 0 0 2.2em;
+    padding: 0;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .paper p { margin: 0 0 1.1em; text-wrap: pretty; hyphens: auto; }
+  .paper p.byline { text-wrap: balance; }
+  .paper blockquote + p::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: .8;
+    padding: .08em .1em 0 0;
+    color: var(--accent);
+  }
+
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .glow { animation: none; }
+  }
+  @media print {
+    .cover, .controls, .progress { display: none; }
+    body, .paper { background: #fff; color: #000; border: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="cover">
+  <div class="cover-inner">
+    <svg viewBox="0 0 320 400" role="img" aria-label="A chalice filled with blood, with a dark forest behind it">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e9d49a"/>
+          <stop offset=".5" stop-color="#9c7f3c"/>
+          <stop offset="1" stop-color="#e3c97e"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop offset="0" stop-color="#b3202e" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#b3202e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="glow" cx="160" cy="210" r="130" fill="url(#halo)"/>
+      <g fill="#0a0f0d" opacity=".9">
+        <path d="M0 400V120l14-30 12 40 10-70 14 80 12-50 12 70 10-60 14 90v200z"/>
+        <path d="M320 400V130l-14-40-12 50-10-70-14 80-12-60-12 80-10-50-14 90v200z"/>
+      </g>
+      <path d="M96 150h128c0 56-24 86-64 92-40-6-64-36-64-92z" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M102 164h116c-2 44-22 70-58 76-36-6-56-32-58-76z" fill="#8f1624"/>
+      <path d="M160 242v62" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M118 322q42-24 84 0" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="160" cy="162" rx="58" ry="7" fill="#c0303f"/>
+    </svg>
+    <h1>The Tale of the Storyteller</h1>
+    <p class="by">A short story by John Renard</p>
+    <a class="begin" href="#story">Begin reading</a>
+  </div>
+</header>
+
+<div class="controls" role="group" aria-label="Reading settings">
+  <label>Size
+    <input type="range" id="fontSize" min="14" max="28" value="18" aria-label="Font size">
+  </label>
+  <label>Font
+    <select id="fontFamily">
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Times New Roman', serif">Times New Roman</option>
+      <option value="Arial, sans-serif">Arial</option>
+      <option value="'Courier New', monospace">Courier New</option>
+    </select>
+  </label>
+  <label>Theme
+    <select id="theme">
+      <option value="light">Light</option>
+      <option value="sepia">Sepia</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+</div>
+
+<main class="paper" id="story">
+  <h2>The Tale of the Storyteller</h2>
+  <p class="byline">by John Renard</p>
+
+  <blockquote>
+    He who seeks and never finds,<br>
+    For there's nothing to be sought and found
+  </blockquote>
+
+  <p>Long, long ago, a young man ventured into the depths of a vast and endless forest. He encountered a black horse with golden hair. Suddenly, the horse transformed into a tall, glamorous man.</p>
+
+  <p>"I'm Luzior," he introduced himself to the petrified young man. "I'm the god of lust and pleasure. I can show you all the joys in this world if you let me. I promise there will be no consequences."</p>
+
+  <p>The young man agreed, lost in lust. He rejoiced happily, and eventually, he grew bored. Nothing could excite him anymore, so he bade farewell to Luzior and continued his journey.</p>
+
+  <p>As he passed the tall and thick trees, a red-eyed wolf leaped in his path. The wolf shifted into a young and pretty woman with sad eyes.</p>
+
+  <p>"I'm Yakh," she said grudgefully. "This world is so cruel. I can give you the power to avenge anyone who has wronged you. You shall see peace in blood. I promise you there will be no consequences."</p>
+
+  <p>The young boy nodded and took Yakh's hands. The power he possessed was immense, but it only made him hungrier. So he left her to seek more.</p>
+
+  <p>Under the night sky, a star shone and descended to the earth, landing at the young man's feet. It turned into an old man with a kindly smile.</p>
+
+  <p>"I'm Walath, child," he placed his hand on the young boy's shoulder. "I know you want to see more. What if I could show you eternity? You will be the first human to fathom the infinity. I promise you there will be no consequences."</p>
+
+  <p>The boy accepted his offer greedily but soon regretted it, his brain attacked by endless data. Walath, indifferent to the young boy's pain and horror, showed him infinity and left him.</p>
+
+  <p>The boy crawled on the ground, hopeless. He approached the thickest tree he had ever seen. In the center of the tree, there was a deep abyss. A shadow creeped out of it and stood before the boy.</p>
+
+  <p>"I'm Abythi," she whispered. "You can only be healed by the opposite of what you saw; non-existence. You will be the first human to understand what it feels like not to be. I promise you there will be no consequences."</p>
+
+  <p>The young boy accepted it desperately and glimpsed into the abyss. The words failed to describe the emptiness he felt. As Abythi promised, the young boy's agony faded, but hopelessness and terror filled his mind. She left him to his fate.</p>
+
+  <p>The young boy still persisted and discovered an enormous chalice in the center of the forest, filled with blood. A human-like creature rose out of the blood, unstained.</p>
+
+  <p>"I'm the Storyteller," it proclaimed. "Luzior, Yakh, Walath, and Abythi, my children, have deceived you. All of whom are demons, not gods, and there will be consequences for what you sought and found. I offer you the gift of storytelling. You will be in charge of the stories you want to be told. A world in your hand, creating everything you desire; your own rules of physics and matter. You can relive it as many times as you want, but I warn you: if you ever recreate the reality you're in now, I will take your life. And I promise you eventually, you will choose to relive this life of yours again, no matter how painful it was."</p>
+
+  <p>"Why do you want to bless me with such power?" the young boy asked skeptically.</p>
+
+  <p>"For it's entertaining!" it smirked.</p>
+
+  <p>So it bestowed its power upon him, and the young boy became the new Storyteller. He created so many worlds and lived the lives he wanted, some of which were full of adventure, and the others were as peaceful as the heavens. But again, he became bored, finding himself out of ideas. His last choice was to choose his very first life. He did so, and soon found the original Storyteller laughing at him.</p>
+
+  <p>"You're the one who sought and never found," it said to the poor boy, now filled with endless experiences. "You humans think there is a meaning in this universe and desperately want to find it out. You lived all your dreams, and yet you are not satisfied. Now I show you the only solution, death!"</p>
+
+  <p>The Storyteller poured all the boy's blood into its chalice and waited patiently for its next victim.</p>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const story = document.getElementById('story');
+  const size = document.getElementById('fontSize');
+  const family = document.getElementById('fontFamily');
+  const theme = document.getElementById('theme');
+  const bar = document.getElementById('progress');
+  const KEY = 'tots-settings';
+
+  function current() {
+    return { size: size.value, family: family.value, theme: theme.value };
+  }
+  function apply(s) {
+    story.style.fontSize = s.size + 'px';
+    story.style.fontFamily = s.family;
+    root.dataset.theme = s.theme;
+    size.value = s.size; family.value = s.family; theme.value = s.theme;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(current())); } catch (e) {}
+  }
+
+  let initial = {
+    size: 18,
+    family: 'Georgia, serif',
+    theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  };
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    if (stored) initial = Object.assign(initial, stored);
+  } catch (e) {}
+  apply(initial);
+
+  [size, family, theme].forEach(el => el.addEventListener('input', () => { apply(current()); save(); }));
+
+  function updateProgress() {
+    const r = story.getBoundingClientRect();
+    const total = Math.max(r.height - window.innerHeight, 1);
+    const done = Math.min(Math.max(-r.top, 0), total);
+    bar.style.width = (r.top > 0 ? 0 : (done / total) * 100) + '%';
+  }
+  addEventListener('scroll', updateProgress, { passive: true });
+  addEventListener('resize', updateProgress);
+  updateProgress();
+</script>
+</body>
+</html>

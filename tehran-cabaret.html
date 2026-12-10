@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tehran Cabaret</title>
+<style>
+  :root {
+    --orange: #ff9a52;
+    --ink: #1a1a1a;
+    --paper: #ffffff;
+    --accent: #d8332a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--paper);
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+  }
+  /* The page fills the entire viewport at any size */
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .banner {
+    background: var(--orange);
+    display: grid;
+    grid-template-columns: clamp(90px, 16vw, 280px) 1fr;
+    gap: clamp(14px, 3vw, 48px);
+    padding: clamp(14px, 3vw, 48px);
+    align-items: start;
+  }
+  .cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #000;
+  }
+  .blurb h1 {
+    margin: 0 0 .3em;
+    font-size: clamp(22px, 3.6vw, 56px);
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: .3em;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  .blurb p {
+    margin: 0;
+    font-size: clamp(12.5px, 1.5vw, 22px);
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .blurb .by { margin-top: 4px; }
+  .synopsis {
+    flex: 1;
+    padding: clamp(16px, 3vw, 48px) clamp(14px, 3vw, 48px) clamp(24px, 4vw, 64px);
+  }
+  .synopsis h2 {
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: clamp(26px, 3.4vw, 52px);
+    margin: 0 0 .5em;
+    letter-spacing: -.01em;
+  }
+  .synopsis p {
+    margin: 0;
+    font-size: clamp(13px, 1.45vw, 21px);
+    line-height: 1.4;
+    text-align: justify;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="banner">
+    <img class="cover" src="tehran_cabaret.png" alt="Tehran Cabaret by John Renard">
+    <div class="blurb">
+      <h1>Tehran Cabaret</h1>
+      <p>When Roya escapes her conservative rural family to pursue her dream of performing at Tehran Cabaret, she wins the legendary role of Madame Marmalade. However, she loses it overnight. Refusing to give up, she risks everything to reinvent the theater’s most beloved production, turning rivals into allies and proving that dreams sometimes require change.</p>
+      <p class="by">–Novella</p>
+    </div>
+  </header>
+
+  <section class="synopsis">
+    <h2>Synopsis:</h2>
+    <p>TEHRAN CABARET is a 31,000-word upmarket contemporary novella set in an imaginary entertainment district in Tehran where music, dance, and theater flourish at night.</p>
+    <p>Roya Ravangar has always dreamed of becoming the next Madame Marmalade, the iconic star of Tehran Cabaret. One day, she steals her share of the family’s savings, leaves her rural hometown behind, and travels to pursue the life she has always imagined.</p>
+    <p>Against all expectations, Roya wins the coveted lead role over the theater’s longtime favorite, Roxana. But Roya’s triumph lasts only a single night. After a celebratory party, she oversleeps on her first day of rehearsals and is immediately demoted to understudy while Roxana gets her role back.</p>
+    <p>After oversleeping on her first day of rehearsals following a celebratory party, she arrives hours late and is immediately demoted to understudy while Roxana reclaims the spotlight.</p>
+    <p>Roya, however, refuses to be defeated and finds an unfinished script by a shy but ambitious writer, Shervin. A bold reimagining of Madame Marmalade that includes three leading women instead of one.</p>
+    <p>With an opportunity where everyone else believes it’s an impossible risk, Roya offers to finance half of the production herself using what was left of the money she brought from home. Convincing veteran writer Marjan and director Behrooz to abandon the twenty-year-old production is far more difficult than raising the rest of the money, while tensions inside the company continue to rise.</p>
+    <p>Eventually they are convinced, and as rehearsals progress, Roya and Roxana’s rivalry slowly transforms into mutual respect. Alongside personal conflicts, including Roxana’s failing relationship with performer Parham, they learn to work together rather than to compete.</p>
+    <p>Opening night becomes more than the debut of a new musical. It is a chance for each member to reclaim a part of themselves they believed they lost. The production is a triumph; Marjan finally finds closure from the past, Roxana embraces a future beyond jealousy, and Roya earns not only the career she dreamed of but also a new family among the other performers. The story concludes with Roya’s parents attending the performance, silently acknowledging the daughter whose dream they never understood until they saw it realized.</p>
+    <p>TEHRAN CABARET is a story about artistic ambition, chosen family, second chances, and the courage to rewrite traditions without forgetting where they came from. Blending backstage drama with music, romance, and Persian cultural influences, it explores how art can transform both the people who create it and those willing to believe in it.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Man Who Invented Love — John Renard</title>
+<meta name="description" content="A short story by John Renard.">
+<style>
+  :root {
+    --bg: #f3ecdc;
+    --paper: #fffdf6;
+    --ink: #2b2723;
+    --muted: #7a6f63;
+    --accent: #8c2f39;
+    --line: #e2d8c3;
+    --bar: rgba(255,253,246,.92);
+  }
+  :root[data-theme="dark"] {
+    --bg: #14121a;
+    --paper: #1c1924;
+    --ink: #e7e1d6;
+    --muted: #9a92a3;
+    --accent: #d98a94;
+    --line: #2f2b3b;
+    --bar: rgba(28,25,36,.92);
+  }
+  :root[data-theme="sepia"] {
+    --bg: #d9c7a3;
+    --paper: #efe0bf;
+    --ink: #3b2e1c;
+    --muted: #7b6847;
+    --accent: #7a2e22;
+    --line: #cdb98f;
+    --bar: rgba(239,224,191,.92);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    transition: background .3s, color .3s;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    background: radial-gradient(ellipse at 50% 38%, #3a2338 0%, #1a1424 55%, #0d0a14 100%);
+    color: #f1e9dc;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-inner {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cover svg { width: min(78%, 320px); height: auto; display: block; }
+  .cover h1 {
+    margin: 8px 0 6px;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: .01em;
+  }
+  .cover .by { margin: 0; font-style: italic; color: #cdbfae; font-size: 1.05rem; }
+  .cover .begin {
+    margin-top: 34px;
+    padding: 12px 28px;
+    border: 1px solid #cdbfae;
+    border-radius: 999px;
+    color: #f1e9dc;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background .2s, color .2s;
+  }
+  .cover .begin:hover, .cover .begin:focus-visible { background: #f1e9dc; color: #1a1424; }
+  .ring-glow { animation: glow 5s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .35; } to { opacity: .75; } }
+
+  /* ---------- Toolbar ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 20; }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--bar);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    font: .85rem system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--muted);
+  }
+  .controls label { display: flex; align-items: center; gap: 8px; }
+  .controls select, .controls input { accent-color: var(--accent); }
+  .controls select {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font: inherit;
+  }
+
+  /* ---------- Story ---------- */
+  .paper {
+    max-width: 44rem;
+    margin: 28px auto 60px;
+    padding: clamp(24px, 6vw, 56px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 1.75;
+    transition: background .3s, border-color .3s;
+  }
+  .paper h2 { margin: 0 0 4px; font-size: 1.7em; font-weight: 400; text-align: center; }
+  .paper .byline { margin: 0 0 2.2em; text-align: center; color: var(--muted); font-style: italic; }
+  .paper p { margin: 0 0 1.1em; text-wrap: pretty; hyphens: auto; }
+  .paper .byline + p::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: .8;
+    padding: .08em .1em 0 0;
+    color: var(--accent);
+  }
+  .paper .byline + p strong { font-weight: 700; }
+
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ring-glow { animation: none; }
+  }
+  @media print {
+    .cover, .controls, .progress { display: none; }
+    body, .paper { background: #fff; color: #000; border: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="cover">
+  <div class="cover-inner">
+    <svg viewBox="0 0 320 400" role="img" aria-label="A silver ring hanging from a fine chain">
+      <defs>
+        <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f4f4f6"/>
+          <stop offset=".5" stop-color="#9ea3ad"/>
+          <stop offset="1" stop-color="#e3e5ea"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop offset="0" stop-color="#e9c9d2" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#e9c9d2" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="ring-glow" cx="160" cy="250" r="110" fill="url(#halo)"/>
+      <path d="M-10 30 Q160 290 330 30" fill="none" stroke="url(#silver)" stroke-width="3.2"
+            stroke-linecap="round" stroke-dasharray="7 4"/>
+      <path d="M160 168 v14" stroke="url(#silver)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="160" cy="236" r="52" fill="none" stroke="url(#silver)" stroke-width="12"/>
+      <circle cx="160" cy="236" r="46" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.5"/>
+    </svg>
+    <h1>The Man Who Invented Love</h1>
+    <p class="by">A short story by John Renard</p>
+    <a class="begin" href="#story">Begin reading</a>
+  </div>
+</header>
+
+<div class="controls" role="group" aria-label="Reading settings">
+  <label>Size
+    <input type="range" id="fontSize" min="14" max="26" value="18" aria-label="Font size">
+  </label>
+  <label>Font
+    <select id="fontFamily">
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Times New Roman', serif">Times New Roman</option>
+      <option value="Arial, sans-serif">Arial</option>
+      <option value="'Courier New', monospace">Courier New</option>
+    </select>
+  </label>
+  <label>Theme
+    <select id="theme">
+      <option value="light">Light</option>
+      <option value="sepia">Sepia</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+</div>
+
+<main class="paper" id="story">
+  <h2>The Man Who Invented Love</h2>
+  <p class="byline">by John Renard</p>
+
+  <p><strong>Robert</strong> could not believe he would turn sixty the following year. Time had slipped by so quickly. His hair, now grizzled, framed a face marked by a short beard and dark brown eyes that carried a deep, mysterious sorrow. He was a lonely man, known for his distinctive chain-like necklace—a silver ring suspended at its center. The ring had once belonged to his fiancée. But in a tragic car accident, he lost her for good. Since that unbearable day, he had remained alone, living with his grim grief.</p>
+
+  <p>For a sad old man, he was remarkably kind and cordial. His best friend, Albert, unlike him, had a big family. They were like brothers—at least that’s what they believed. To me, Robert was like a second grandfather. Everybody loved him and hated seeing him alone. They tried countless times to find him a companion, but he always insisted on staying unmarried. “She was my first and last true love,” he’d say, holding the ring in his palm as if it could comfort him. “I cannot see myself loving another woman.”</p>
+
+  <p>The fact was, I admired and even envied the love he possessed in his heart. I had tasted teenage love, one-sided love, toxic love—but never true love. My love never lasted long, but Robert’s had lasted decades, maybe centuries in his mind.</p>
+
+  <p>Once again, I fell in love—with Allison. She was my classmate. She didn’t need lipstick; her lips were already crimson. Her blue eyes were like two endless oceans, and her smile could brighten the universe. She was an angel, a goddess. The scent of her perfume always took my soul out of my body and floated it around the class.</p>
+
+  <p>Our first date was at a fancy restaurant. She wore a red dress matching her lips and cheeks. Her curly brown hair rested on her bare shoulders. I accidentally brought up Robert’s story. Who tells a sad story on a first date? But I did. Luckily, she was impressed, tears in her eyes.</p>
+
+  <p>“I hope someday I’ll be loved as much as his fiancée,” she said dreamily.</p>
+
+  <p>“I don’t think it’s impossible … at least today,” I flirted. She smiled. Our second date ended with our first kiss under the moonlight. I felt like it was my first kiss—my legs shivering, butterflies going wild. At that moment, I believed I had found true love.</p>
+
+  <p>But eventually, time did its thing. We grew bored, fought daily, and made up nightly. We fell into a cursed routine. I couldn’t break up with her, but she had the courage to end it. I should’ve thanked her. Instead, I said horrible things. I saw her cold tears and still didn’t care. I was furious.</p>
+
+  <p>When she left, I opened a bottle of vodka I’d saved for a special day. This was special—but not in the way I’d hoped. I got drunk and decided to visit Robert. At first, I wanted to yell at him for lying about love. But when I saw him, all anger faded. He looked more fragile than I remembered. Something told me the end was near.</p>
+
+  <p>He invited me to the balcony overlooking the city. The night was calm. He lit a cigarette for me, then one for himself. I told him everything—even my jealousy. He didn’t flinch. He just nodded and listened. I cried. He brought me tissues. Then he said something I never expected:</p>
+
+  <p>“I don’t think true love is real. In fact, I don’t believe in love.”</p>
+
+  <p>I laughed hysterically. “You’ve lived like a priest out of love, kept her ring, and you say love isn’t real?!” I was furious.</p>
+
+  <p>He replied calmly, “I didn’t want to lose the love I created in my mind. My fiancée and I didn’t know each other fully. We fall in love with people we barely know. When we finally do, the love fades. Every love, in the beginning, is true. You just have to give it time. We never had that. Later, I loved someone else—just as much. But it faded too. Love isn’t what we think. It’s biology. But I chose to believe in the illusion. Her ring became my comfort.”</p>
+
+  <p>I stood there, shocked. I said, “I don’t believe that. Love keeps us going. Love isn’t just romance. We love our families, our friends—even ourselves. I believe in love!”</p>
+
+  <p>Robert nodded. “Yes, I believe in love too,” he said with eyes that betrayed his words. He didn’t believe in love. Not really. He had fooled himself all these years.</p>
+
+  <p>I rushed out, overwhelmed with rage, sadness, fear, and loss. That day, I created a new definition of love.</p>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const story = document.getElementById('story');
+  const size = document.getElementById('fontSize');
+  const family = document.getElementById('fontFamily');
+  const theme = document.getElementById('theme');
+  const bar = document.getElementById('progress');
+  const KEY = 'tmil-settings';
+
+  function apply(s) {
+    story.style.fontSize = s.size + 'px';
+    story.style.fontFamily = s.family;
+    root.dataset.theme = s.theme;
+    size.value = s.size; family.value = s.family; theme.value = s.theme;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(current())); } catch (e) {}
+  }
+  function current() {
+    return { size: size.value, family: family.value, theme: theme.value };
+  }
+
+  let initial = {
+    size: 18,
+    family: 'Georgia, serif',
+    theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  };
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    if (stored) initial = Object.assign(initial, stored);
+  } catch (e) {}
+  apply(initial);
+
+  [size, family, theme].forEach(el => el.addEventListener('input', () => { apply(current()); save(); }));
+
+  function updateProgress() {
+    const r = story.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    const done = Math.min(Math.max(-r.top, 0), Math.max(total, 1));
+    bar.style.width = (r.top > 0 ? 0 : (done / Math.max(total, 1)) * 100) + '%';
+  }
+  addEventListener('scroll', updateProgress, { passive: true });
+  addEventListener('resize', updateProgress);
+  updateProgress();
+</script>
+</body>
+</html>
